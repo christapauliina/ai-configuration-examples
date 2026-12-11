@@ -2,10 +2,10 @@
 ===========================================================================================================================
 Connecting to a model and configuring it's behavior via parameters.
 
-Test: Give the model a creative but open prompt, for example give three topics for short stories and a example title for each. Give the same prompt twice.
-Temperature, TopP,: the deterministic model may give almost same answer in both times as the creative model may give two wildy different answers.
-MaxOutputTokens: the deterministic model may give a shorter answer or cut it's answer off. 
-Also notice the difference in token consumption between the two configurations.
+Test: Ask the model to generate something—for example, three titles for new Christmas songs. Both configurations will return a response.
+As the model is stateless in this demo, enter the same prompt again. The deterministic configuration will most likely produce consistent results,
+while the creative configuration will likely produce a different response.
+In addition if you ask to generate a longer response, the MaxOutputTokens parameter will be used and aswers will be cutted short
 
 Note1: As intended to showcase the flow, there is no error handling, logging, or any other production-ready features in this demo.
 Note2: Usually you would configure only Temperature or TopP, not both.
