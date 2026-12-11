@@ -14,7 +14,6 @@ using Microsoft.Extensions.AI;
 using System.ComponentModel;
 using System.Globalization;
 using System.Text.Json;
-using static System.Net.WebRequestMethods;
 
 // Enable automatic local tool execution.
 // Unlike built-in cloud tools, custom tools run locally in our application—this automatically intercepts tool call requests from the model, executes our C# method, and sends the result back.
@@ -22,6 +21,12 @@ IChatClient client = ClientFactory.CreateResponsesClient()
     .AsBuilder()
     .UseFunctionInvocation()
     .Build();
+
+//Create HttpClient for making requests to the Open-Meteo API. We will use this in our custom tool method GetWeatherAsync() to fetch current weather data for a given city.
+using HttpClient http = new()
+{
+    Timeout = TimeSpan.FromSeconds(10)
+};
 
 // Giving the tool to the model in ChatOptions so it knows it has access to GetWeather() tool.
 ChatOptions options = new()
