@@ -25,7 +25,7 @@ Each project isolates one concept. The header comment of every `Program.cs` cont
 | 08 | `08-AgentWithExternalMCP` | MCP client (Power BI) | Large tool list, large token overhead | [MCP](https://christapauliina.github.io/AI-configuration/llm-configuration/configurations/05.agent-mcp) |
 | 09 | `09-CustomMCP` | Building an MCP server (`[McpServerTool]`) | Two focused tools over stdio | [MCP](https://christapauliina.github.io/AI-configuration/llm-configuration/configurations/05.agent-mcp) |
 | 10 | `10-AgentWithCustomMCP` | Agent using the server from 09 | Same task, a fraction of the tokens | [MCP](https://christapauliina.github.io/AI-configuration/llm-configuration/configurations/05.agent-mcp) |
-| 11 | `11-MultiAgentOrchestration` | Researcher → Analyst → Writer | Per-agent token usage, context isolation | [Orchestration](https://christapauliina.github.io/AI-configuration/llm-configuration/configurations/06.advanced-orchestration) |
+| 11 | `11-MultiAgentOrchestration` | Subagent as a tool (`Main → Web Researcher`) | On-demand tool schema, context isolation | [Orchestration](https://christapauliina.github.io/AI-configuration/llm-configuration/configurations/06.advanced-orchestration) |
 
 ### Shared library: `AIConfiguration.Common`
 - `ClientFactory` — returns an `IChatClient` for either the Chat Completions API (`Create()`) or the Responses API (`CreateResponsesClient()`), configured from `.env`.
